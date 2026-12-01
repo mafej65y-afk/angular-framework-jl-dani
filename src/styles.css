@@ -1,1 +1,41 @@
-/* You can add global styles to this file, and also import other style files */
+/* ==========================================================
+   Mi Estantería — estilos globales
+   Paleta de biblioteca: verde bosque, papel y ocre.
+   ========================================================== */
+:root {
+  --bosque: #1f3b2d;
+  --salvia: #9fb39a;
+  --estante: #e4e9df;
+  --madera: #a27b52;
+  --papel: #fbf8f1;
+  --fondo: #f1efe7;
+  --linea: #d6d3c4;
+  --tinta: #1d241f;
+  --tinta-suave: #5d665f;
+  --ocre: #c48a1a;
+  --ocre-claro: #eab845;
+  --error: #b3261e;
+
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --sans: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  color-scheme: light;
+  font-family: var(--sans);
+  color: var(--tinta);
+  background: var(--fondo);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
