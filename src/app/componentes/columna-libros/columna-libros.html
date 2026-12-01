@@ -1,0 +1,21 @@
+<section class="columna" [class]="'columna--' + estado()">
+  <h2 class="columna__titulo">
+    {{ titulo() }} <span class="columna__contador">{{ libros().length }}</span>
+  </h2>
+
+  <ul class="columna__lista">
+    <!-- track libro.id: identificador único de cada elemento de la lista -->
+    @for (libro of libros(); track libro.id) {
+      <li>
+        <app-tarjeta-libro
+          [libro]="libro"
+          (cambiarEstado)="cambiarEstado.emit($event)"
+          (valorar)="valorar.emit($event)"
+          (borrar)="borrar.emit($event)"
+        />
+      </li>
+    } @empty {
+      <li class="columna__vacia">Nada por aquí todavía.</li>
+    }
+  </ul>
+</section>

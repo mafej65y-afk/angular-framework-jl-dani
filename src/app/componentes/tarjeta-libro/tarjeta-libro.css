@@ -1,0 +1,91 @@
+.tarjeta {
+  position: relative;
+  padding: 0.95rem 1rem 0.8rem 1.15rem;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  /* Lomo del libro: franja de color a la izquierda */
+  box-shadow: inset 6px 0 0 var(--color-lomo, var(--salvia));
+}
+
+.tarjeta--leyendo {
+  --color-lomo: var(--ocre);
+}
+
+.tarjeta--leido {
+  --color-lomo: var(--bosque);
+}
+
+.tarjeta__titulo {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.tarjeta__autor {
+  margin: 0.2rem 0 0.75rem;
+  font-size: 0.82rem;
+  color: var(--tinta-suave);
+}
+
+.estados {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--bosque);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.estados__boton {
+  padding: 0.35rem 0.2rem;
+  border: none;
+  border-left: 1px solid var(--bosque);
+  background: transparent;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--bosque);
+  cursor: pointer;
+}
+
+.estados__boton:first-child {
+  border-left: none;
+}
+
+.estados__boton:hover {
+  background: rgba(31, 59, 45, 0.08);
+}
+
+.estados__boton--activo,
+.estados__boton--activo:hover {
+  background: var(--bosque);
+  color: var(--papel);
+}
+
+.tarjeta__pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2rem;
+  margin-top: 0.6rem;
+}
+
+.tarjeta__nota {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--tinta-suave);
+}
+
+.tarjeta__borrar {
+  border: none;
+  background: none;
+  font-size: 0.78rem;
+  color: var(--tinta-suave);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.tarjeta__borrar:hover {
+  color: var(--error);
+}

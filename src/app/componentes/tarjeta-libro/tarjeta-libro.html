@@ -1,0 +1,39 @@
+<article class="tarjeta" [class]="'tarjeta--' + libro().estado">
+  <h3 class="tarjeta__titulo">{{ libro().titulo }}</h3>
+  <p class="tarjeta__autor">{{ libro().autor }} · {{ libro().paginas }} págs.</p>
+
+  <div class="estados" role="group" [attr.aria-label]="'Estado de ' + libro().titulo">
+    @for (estado of estados; track estado.id) {
+      <button
+        type="button"
+        class="estados__boton"
+        [class.estados__boton--activo]="estado.id === libro().estado"
+        [attr.aria-pressed]="estado.id === libro().estado"
+        (click)="cambiarEstado.emit({ id: libro().id, estado: estado.id })"
+      >
+        {{ estado.nombre }}
+      </button>
+    }
+  </div>
+
+  <div class="tarjeta__pie">
+    @if (libro().estado === 'leido') {
+      <app-valoracion
+        [valor]="libro().valoracion"
+        [titulo]="libro().titulo"
+        (valorar)="valorar.emit({ id: libro().id, valoracion: $event })"
+      />
+    } @else {
+      <span class="tarjeta__nota">Valóralo cuando lo termines</span>
+    }
+
+    <button
+      type="button"
+      class="tarjeta__borrar"
+      [attr.aria-label]="'Quitar ' + libro().titulo + ' de la estantería'"
+      (click)="borrar.emit(libro().id)"
+    >
+      Quitar
+    </button>
+  </div>
+</article>
