@@ -1,0 +1,16 @@
+<header class="cabecera">
+  <div>
+    <p class="cabecera__antetitulo">Gestor de lecturas</p>
+    <h1 class="cabecera__titulo">Mi Estantería</h1>
+  </div>
+
+  <ul class="cabecera__datos">
+    <li><span class="dato">{{ porLeer() }}</span> por leer</li>
+    <li><span class="dato">{{ leyendo() }}</span> leyendo</li>
+    <li><span class="dato">{{ leidos() }}</span> leídos</li>
+    <li>
+      <span class="dato">{{ mediaValoracion() ?? '—' }}</span>
+      @if (mediaValoracion()) { ★ de media } @else { sin valorar }
+    </li>
+  </ul>
+</header>

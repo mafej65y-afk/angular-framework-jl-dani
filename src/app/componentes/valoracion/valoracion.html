@@ -1,0 +1,14 @@
+<div class="estrellas" role="group" [attr.aria-label]="'Valoración de ' + titulo()">
+  @for (n of estrellas; track n) {
+    <button
+      type="button"
+      class="estrella"
+      [class.estrella--llena]="n <= valor()"
+      [attr.aria-label]="n + (n === 1 ? ' estrella' : ' estrellas')"
+      [attr.aria-pressed]="n <= valor()"
+      (click)="elegir(n)"
+    >
+      ★
+    </button>
+  }
+</div>

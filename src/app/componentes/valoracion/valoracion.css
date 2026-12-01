@@ -1,0 +1,22 @@
+.estrellas {
+  display: inline-flex;
+}
+
+.estrella {
+  padding: 0 0.08rem;
+  border: none;
+  background: none;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--linea);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.estrella:hover {
+  transform: scale(1.2);
+}
+
+.estrella--llena {
+  color: var(--ocre);
+}
