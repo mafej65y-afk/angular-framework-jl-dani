@@ -1,0 +1,88 @@
+.formulario {
+  padding: 1.35rem;
+  background: var(--bosque);
+  color: var(--papel);
+  border-radius: 8px;
+}
+
+.formulario__titulo {
+  margin: 0 0 1rem;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.formulario__fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  min-width: 0;
+  padding: 0.6rem 0.7rem;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--tinta);
+  background: var(--papel);
+  border: 2px solid transparent;
+  border-radius: 4px;
+}
+
+.campo input:focus,
+.campo select:focus {
+  outline: none;
+  border-color: var(--ocre-claro);
+}
+
+.campo [aria-invalid='true'] {
+  border-color: #ff8a7a;
+  background: #fff0ed;
+}
+
+.campo__error {
+  display: block;
+  margin: -0.4rem 0 0.75rem;
+  color: #ffb4a8;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.campo .campo__error {
+  margin: 0;
+}
+
+.boton {
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 4px;
+  background: var(--ocre-claro);
+  color: var(--bosque);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.boton:hover {
+  background: #f3c969;
+}
+
+.formulario__ok {
+  margin: 0.85rem 0 0;
+  padding: 0.55rem 0.7rem;
+  background: rgba(255, 255, 255, 0.12);
+  border-left: 4px solid var(--ocre-claro);
+  font-size: 0.88rem;
+}

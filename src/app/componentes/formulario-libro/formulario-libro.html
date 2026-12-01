@@ -1,0 +1,50 @@
+<form class="formulario" [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+  <h2 class="formulario__titulo">Añadir libro</h2>
+
+  <label class="campo">
+    <span>Título</span>
+    <input formControlName="titulo" placeholder="Ej.: Los santos inocentes" [attr.aria-invalid]="mostrarError('titulo')" (input)="mensaje.set('')" />
+    @if (mostrarError('titulo')) {
+      <small class="campo__error">
+        @if (formulario.controls.titulo.hasError('repetido')) {
+          Ese libro ya está en la estantería.
+        } @else {
+          El título debe tener al menos 2 caracteres.
+        }
+      </small>
+    }
+  </label>
+
+  <label class="campo">
+    <span>Autor o autora</span>
+    <input formControlName="autor" placeholder="Ej.: Miguel Delibes" [attr.aria-invalid]="mostrarError('autor')" />
+    @if (mostrarError('autor')) {
+      <small class="campo__error">Escribe el nombre del autor (mínimo 3 letras).</small>
+    }
+  </label>
+
+  <div class="formulario__fila">
+    <label class="campo">
+      <span>Páginas</span>
+      <input formControlName="paginas" type="number" min="1" max="5000" placeholder="320" [attr.aria-invalid]="mostrarError('paginas')" />
+    </label>
+
+    <label class="campo">
+      <span>Estado</span>
+      <select formControlName="estado">
+        @for (estado of estados; track estado.id) {
+          <option [value]="estado.id">{{ estado.nombre }}</option>
+        }
+      </select>
+    </label>
+  </div>
+  @if (mostrarError('paginas')) {
+    <small class="campo__error">Las páginas deben estar entre 1 y 5000.</small>
+  }
+
+  <button type="submit" class="boton">Guardar en la estantería</button>
+
+  @if (mensaje()) {
+    <p class="formulario__ok" role="status">{{ mensaje() }}</p>
+  }
+</form>
