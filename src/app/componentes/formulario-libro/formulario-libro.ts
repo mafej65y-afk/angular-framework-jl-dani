@@ -9,7 +9,8 @@ import { ESTADOS, EstadoLectura, Libro } from '../../modelos/libro';
   styleUrl: './formulario-libro.css',
 })
 export class FormularioLibro {
-  readonly titulosExistentes = input.required<string[]>();
+  // Con valor inicial []: el validador se ejecuta al crear el formulario, antes de que llegue el input.
+  readonly titulosExistentes = input<string[]>([]);
   readonly anadir = output<Libro>();
 
   readonly estados = ESTADOS;
