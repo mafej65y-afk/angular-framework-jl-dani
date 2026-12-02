@@ -18,7 +18,14 @@ Trabajo por parejas de **Desarrollo Web en Entorno Cliente** (2.º DAW, Centro A
 - Formulario reactivo para añadir libros con validación visible: título obligatorio y no repetido, autor de al menos 3 letras y páginas entre 1 y 5000.
 - Mensaje cuando la búsqueda no encuentra nada y «Nada por aquí todavía» en las columnas vacías.
 - Los libros se guardan en `localStorage` y siguen ahí al recargar.
-- Diseño propio, adaptado a móvil.
+
+## Diseño y accesibilidad
+
+- Diseño propio adaptado a móvil, tableta y escritorio (probado a 390, 768 y 1280 px de ancho).
+- En móvil y tableta, la estantería sale primero y el botón «+ Añadir libro» de la cabecera lleva al formulario.
+- Botones de al menos 40–44 px de alto para pulsarlos con el dedo.
+- Foco visible del color de la web al navegar con el teclado (Tab).
+- Si el sistema pide «reducir movimiento», se desactivan las animaciones.
 
 ## Cómo arrancarla
 
@@ -39,7 +46,7 @@ Para generar la versión de producción: `npm run build`.
 
 ```
 src/app/
-├── app.ts / app.html / app.css      # Componente raíz: estado con signals y localStorage
+├── app.ts / app.html / app.css      # Componente raíz: signals, computed por balda y localStorage
 ├── modelos/libro.ts                 # Tipos Libro y EstadoLectura
 ├── datos/libros-iniciales.ts        # Libros de ejemplo
 └── componentes/

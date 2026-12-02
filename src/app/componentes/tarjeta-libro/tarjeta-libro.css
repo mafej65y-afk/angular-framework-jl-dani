@@ -38,11 +38,12 @@
 }
 
 .estados__boton {
+  min-height: 40px;
   padding: 0.35rem 0.2rem;
   border: none;
   border-left: 1px solid var(--bosque);
   background: transparent;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--bosque);
   cursor: pointer;
@@ -78,6 +79,7 @@
 }
 
 .tarjeta__borrar {
+  min-height: 40px;
   border: none;
   background: none;
   font-size: 0.78rem;

@@ -50,3 +50,23 @@
   color: var(--ocre-claro);
   margin-right: 0.15rem;
 }
+
+/* Botón que lleva al formulario: en móvil y tableta el formulario queda debajo de la estantería */
+.cabecera__accion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  background: var(--ocre-claro);
+  color: var(--bosque);
+  border-radius: 4px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+@media (min-width: 1000px) {
+  .cabecera__accion {
+    display: none;
+  }
+}
