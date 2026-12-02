@@ -3,8 +3,8 @@
 }
 
 .estrella {
-  /* Cada estrella es un botón de al menos 36 px para pulsarla bien en el móvil */
-  min-width: 36px;
+  /* Cada estrella es un botón de 32 × 40 px: se pulsa bien con el dedo y las cinco caben en la tarjeta */
+  min-width: 32px;
   min-height: 40px;
   padding: 0;
   border: none;
