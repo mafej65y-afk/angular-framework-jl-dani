@@ -2,10 +2,6 @@
   <app-cabecera [libros]="libros()" />
 
   <main class="contenido">
-    <aside class="lateral">
-      <app-formulario-libro [titulosExistentes]="titulosExistentes()" (anadir)="anadirLibro($event)" />
-    </aside>
-
     <section class="estanteria" aria-label="Estantería">
       <app-buscador-libros [texto]="busqueda()" (textoChange)="busqueda.set($event)" />
 
@@ -21,11 +17,11 @@
         </div>
       } @else {
         <div class="columnas">
-          @for (estado of estados; track estado.id) {
+          @for (columna of columnas(); track columna.id) {
             <app-columna-libros
-              [titulo]="estado.nombre"
-              [estado]="estado.id"
-              [libros]="librosDe(estado.id)"
+              [titulo]="columna.nombre"
+              [estado]="columna.id"
+              [libros]="columna.libros"
               (cambiarEstado)="cambiarEstado($event)"
               (valorar)="valorar($event)"
               (borrar)="borrar($event)"
@@ -34,6 +30,11 @@
         </div>
       }
     </section>
+
+    <!-- En el HTML va después de la estantería (en móvil sale debajo); en escritorio el CSS lo coloca a la izquierda -->
+    <aside class="lateral">
+      <app-formulario-libro [titulosExistentes]="titulosExistentes()" (anadir)="anadirLibro($event)" />
+    </aside>
   </main>
 
   <footer class="pie">Mi Estantería · Angular · José Luis Martínez Fernández y Daniel López Cañete</footer>

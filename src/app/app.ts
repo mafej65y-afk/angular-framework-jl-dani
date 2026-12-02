@@ -22,6 +22,9 @@ function normalizar(texto: string): string {
   return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 }
 
+// Componente raíz. Guarda los libros (estado) con signals y los reparte a los hijos:
+//   App ──input──▶ Cabecera, FormularioLibro, BuscadorLibros, ColumnaLibros (que pinta cada TarjetaLibro)
+//   Los hijos avisan con output(): anadir, textoChange, cambiarEstado, valorar y borrar.
 @Component({
   selector: 'app-root',
   imports: [Cabecera, BuscadorLibros, FormularioLibro, ColumnaLibros],
@@ -29,8 +32,6 @@ function normalizar(texto: string): string {
   styleUrl: './app.css',
 })
 export class App {
-  readonly estados = ESTADOS;
-
   // Estado con signals: al cambiar con set/update, Angular actualiza la vista.
   readonly libros = signal<Libro[]>(leerLibros());
   readonly busqueda = signal('');
@@ -43,6 +44,15 @@ export class App {
     );
   });
 
+  // Una entrada por balda (Por leer, Leyendo, Leído) con sus libros ya filtrados.
+  // Al ser computed, solo se recalcula cuando cambian los libros o la búsqueda.
+  readonly columnas = computed(() =>
+    ESTADOS.map((estado) => ({
+      ...estado,
+      libros: this.librosVisibles().filter((l) => l.estado === estado.id),
+    })),
+  );
+
   readonly titulosExistentes = computed(() => this.libros().map((l) => normalizar(l.titulo)));
 
   constructor() {
@@ -54,10 +64,6 @@ export class App {
         // Si no se puede guardar, la app sigue funcionando en memoria.
       }
     });
-  }
-
-  librosDe(estado: EstadoLectura): Libro[] {
-    return this.librosVisibles().filter((l) => l.estado === estado);
   }
 
   // Métodos que se ejecutan cuando un hijo emite un evento (hijo → padre).

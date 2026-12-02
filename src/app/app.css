@@ -13,10 +13,16 @@
 @media (min-width: 1000px) {
   .contenido {
     grid-template-columns: 320px 1fr;
+    grid-template-areas: 'lateral estanteria';
     align-items: start;
   }
 
+  .estanteria {
+    grid-area: estanteria;
+  }
+
   .lateral {
+    grid-area: lateral;
     position: sticky;
     top: 1.25rem;
   }
@@ -50,6 +56,7 @@
 }
 
 .enlace {
+  min-height: 44px;
   border: none;
   background: none;
   color: var(--bosque);
