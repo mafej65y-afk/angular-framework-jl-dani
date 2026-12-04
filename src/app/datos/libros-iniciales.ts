@@ -9,4 +9,5 @@ export const LIBROS_INICIALES: Libro[] = [
   { id: 'l5', titulo: 'Cien años de soledad', autor: 'Gabriel García Márquez', paginas: 496, estado: 'por-leer', valoracion: 0 },
   { id: 'l6', titulo: 'Clean Code', autor: 'Robert C. Martin', paginas: 464, estado: 'por-leer', valoracion: 0 },
   { id: 'l7', titulo: 'El nombre del viento', autor: 'Patrick Rothfuss', paginas: 880, estado: 'por-leer', valoracion: 0 },
+  { id: 'l8', titulo: 'El alquimista', autor: 'Paulo Coelho', paginas: 208, estado: 'leido', valoracion: 4 },
 ];
