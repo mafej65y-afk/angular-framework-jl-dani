@@ -1,0 +1,131 @@
+.detalle {
+  --color-lomo: var(--salvia);
+  max-width: 760px;
+  margin: 1.75rem auto 3rem;
+  padding: 1.5rem;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  /* Lomo del libro, como en las tarjetas: franja de color a la izquierda */
+  box-shadow: inset 8px 0 0 var(--color-lomo);
+}
+
+.detalle--leyendo {
+  --color-lomo: var(--ocre);
+}
+
+.detalle--leido {
+  --color-lomo: var(--bosque);
+}
+
+.detalle--vacio {
+  text-align: center;
+}
+
+.detalle__volver {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--tinta-suave);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.detalle__volver:hover {
+  color: var(--bosque);
+  text-decoration: underline;
+}
+
+.detalle__cabecera {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--linea);
+}
+
+.detalle__estado {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ocre);
+}
+
+.detalle__titulo {
+  margin: 0.3rem 0;
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 5vw, 2.6rem);
+  line-height: 1.1;
+  color: var(--bosque);
+}
+
+.detalle__autor {
+  margin: 0;
+  color: var(--tinta-suave);
+}
+
+.detalle__bloque {
+  margin-top: 1.25rem;
+}
+
+.detalle__subtitulo {
+  margin: 0 0 0.5rem;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+}
+
+.detalle__nota {
+  margin: 0;
+  font-style: italic;
+  color: var(--tinta-suave);
+}
+
+.detalle__notas {
+  display: block;
+  width: 100%;
+  padding: 0.7rem;
+  font: inherit;
+  color: var(--tinta);
+  background: #fff;
+  border: 2px solid var(--linea);
+  border-radius: 4px;
+  resize: vertical;
+}
+
+.detalle__notas:focus {
+  outline: none;
+  border-color: var(--ocre);
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 0.75rem;
+  padding: 0 1.25rem;
+  border: none;
+  border-radius: 4px;
+  background: var(--bosque);
+  color: var(--papel);
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton:hover {
+  background: #2c5240;
+}
+
+.detalle__ok {
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 0.7rem;
+  background: var(--estante);
+  border-left: 4px solid var(--bosque);
+  font-size: 0.9rem;
+}
+
+@media (min-width: 720px) {
+  .detalle {
+    padding: 2rem 2.5rem 2rem 2.75rem;
+  }
+}

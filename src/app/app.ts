@@ -1,96 +1,30 @@
-import { Component, computed, effect, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { filter, map } from 'rxjs';
 import { Cabecera } from './componentes/cabecera/cabecera';
-import { BuscadorLibros } from './componentes/buscador-libros/buscador-libros';
-import { FormularioLibro } from './componentes/formulario-libro/formulario-libro';
-import { ColumnaLibros } from './componentes/columna-libros/columna-libros';
-import { ESTADOS, EstadoLectura, Libro } from './modelos/libro';
-import { LIBROS_INICIALES } from './datos/libros-iniciales';
+import { LibrosService } from './servicios/libros';
 
-const CLAVE = 'estanteria.libros';
-
-// Lee los libros guardados. Si es la primera vez o el JSON está roto, usa los de ejemplo.
-function leerLibros(): Libro[] {
-  try {
-    const texto = localStorage.getItem(CLAVE);
-    return texto ? (JSON.parse(texto) as Libro[]) : LIBROS_INICIALES;
-  } catch {
-    return LIBROS_INICIALES;
-  }
-}
-
-// Quita tildes y pasa a minúsculas para comparar textos.
-function normalizar(texto: string): string {
-  return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-}
-
-// Componente raíz. Guarda los libros (estado) con signals y los reparte a los hijos:
-//   App ──input──▶ Cabecera, FormularioLibro, BuscadorLibros, ColumnaLibros (que pinta cada TarjetaLibro)
-//   Los hijos avisan con output(): anadir, textoChange, cambiarEstado, valorar y borrar.
-// @Component une la clase con su HTML y su CSS; imports son los componentes hijos que usa la plantilla.
+// Componente raíz: cabecera, <router-outlet> y pie. Las páginas son Estanteria (/) y DetalleLibro (/libro/:id);
+// los libros están en LibrosService, que comparten las dos.
 @Component({
   selector: 'app-root',
-  imports: [Cabecera, BuscadorLibros, FormularioLibro, ColumnaLibros],
+  imports: [Cabecera, RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
-  // Estado con signals: al cambiar con set/update, Angular actualiza la vista.
-  readonly libros = signal<Libro[]>(leerLibros());
-  readonly busqueda = signal('');
+  private readonly router = inject(Router);
 
-  // Valores derivados (se recalculan solos).
-  readonly librosVisibles = computed(() => {
-    const texto = normalizar(this.busqueda());
-    return this.libros().filter(
-      (l) => texto === '' || normalizar(l.titulo).includes(texto) || normalizar(l.autor).includes(texto),
-    );
-  });
+  readonly libros = inject(LibrosService).libros;
 
-  // Una entrada por balda (Por leer, Leyendo, Leído) con sus libros ya filtrados.
-  // Al ser computed, solo se recalcula cuando cambian los libros o la búsqueda.
-  readonly columnas = computed(() =>
-    ESTADOS.map((estado) => ({
-      ...estado,
-      libros: this.librosVisibles().filter((l) => l.estado === estado.id),
-    })),
+  // true en la portada (/): solo allí está el formulario al que lleva el botón «+ Añadir libro».
+  // toSignal convierte los avisos del router (cada vez que termina una navegación) en una signal.
+  readonly enPortada = toSignal(
+    this.router.events.pipe(
+      filter((evento) => evento instanceof NavigationEnd),
+      map(() => this.router.url.split('#')[0] === '/'),
+    ),
+    { initialValue: true },
   );
-
-  readonly titulosExistentes = computed(() => this.libros().map((l) => normalizar(l.titulo)));
-
-  constructor() {
-    // effect: cada vez que cambia la lista de libros, se guarda en localStorage.
-    effect(() => {
-      try {
-        localStorage.setItem(CLAVE, JSON.stringify(this.libros()));
-      } catch {
-        // Si no se puede guardar, la app sigue funcionando en memoria.
-      }
-    });
-  }
-
-  // Métodos que se ejecutan cuando un hijo emite un evento (hijo → padre).
-  anadirLibro(libro: Libro): void {
-    this.libros.update((actuales) => [libro, ...actuales]);
-  }
-  cambiarEstado(cambio: { id: string; estado: EstadoLectura }): void {
-    // No se modifica el libro: se crea una copia con {...l} para que la signal note el cambio.
-    this.libros.update((actuales) =>
-      actuales.map((l) =>
-        l.id === cambio.id
-          ? // Si deja de estar "leído", se quita la valoración
-            { ...l, estado: cambio.estado, valoracion: cambio.estado === 'leido' ? l.valoracion : 0 }
-          : l,
-      ),
-    );
-  }
-
-  valorar(cambio: { id: string; valoracion: number }): void {
-    this.libros.update((actuales) =>
-      actuales.map((l) => (l.id === cambio.id ? { ...l, valoracion: cambio.valoracion } : l)),
-    );
-  }
-
-  borrar(id: string): void {
-    this.libros.update((actuales) => actuales.filter((l) => l.id !== id));
-  }
-}
+} 

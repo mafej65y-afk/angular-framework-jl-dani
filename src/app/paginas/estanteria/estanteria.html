@@ -1,0 +1,35 @@
+<main class="contenido">
+  <section class="estanteria" aria-label="Estantería">
+    <app-buscador-libros [texto]="busqueda()" (textoChange)="busqueda.set($event)" />
+
+    @if (librosVisibles().length === 0) {
+      <div class="sin-resultados" role="status">
+        @if (libros().length === 0) {
+          <p class="sin-resultados__titulo">La estantería está vacía.</p>
+          <p>Añade tu primer libro con el formulario.</p>
+        } @else {
+          <p class="sin-resultados__titulo">Ningún libro coincide con «{{ busqueda() }}».</p>
+          <button type="button" class="enlace" (click)="busqueda.set('')">Borrar la búsqueda</button>
+        }
+      </div>
+    } @else {
+      <div class="columnas">
+        @for (columna of columnas(); track columna.id) {
+          <app-columna-libros
+            [titulo]="columna.nombre"
+            [estado]="columna.id"
+            [libros]="columna.libros"
+            (cambiarEstado)="datos.cambiarEstado($event)"
+            (valorar)="datos.valorar($event)"
+            (borrar)="datos.borrar($event)"
+          />
+        }
+      </div>
+    }
+  </section>
+
+  <!-- En el HTML va después de la estantería (en móvil sale debajo); en escritorio el CSS lo coloca a la izquierda -->
+  <aside class="lateral">
+    <app-formulario-libro [titulosExistentes]="datos.titulosExistentes()" (anadir)="datos.anadir($event)" />
+  </aside>
+</main>

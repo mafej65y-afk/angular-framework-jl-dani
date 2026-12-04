@@ -1,0 +1,44 @@
+@if (libro(); as libro) {
+  <main class="detalle" [class]="'detalle--' + libro.estado">
+    <a class="detalle__volver" routerLink="/">← Volver a la estantería</a>
+
+    <header class="detalle__cabecera">
+      <p class="detalle__estado">{{ nombreEstado() }}</p>
+      <h2 class="detalle__titulo">{{ libro.titulo }}</h2>
+      <p class="detalle__autor">{{ libro.autor }} · {{ libro.paginas }} páginas</p>
+    </header>
+
+    <section class="detalle__bloque">
+      <h3 class="detalle__subtitulo">Valoración</h3>
+      @if (libro.estado === 'leido') {
+        <app-valoracion [valor]="libro.valoracion" [titulo]="libro.titulo" (valorar)="valorar($event)" />
+      } @else {
+        <p class="detalle__nota">Podrás valorarlo cuando lo marques como leído.</p>
+      }
+    </section>
+
+    <section class="detalle__bloque">
+      <h3 class="detalle__subtitulo"><label for="notas">Mis notas</label></h3>
+      <!-- #notas es una referencia al textarea: al pulsar Guardar se lee su texto con notas.value -->
+      <textarea
+        id="notas"
+        #notas
+        class="detalle__notas"
+        rows="6"
+        placeholder="Qué te ha parecido, frases que quieras recordar…"
+        [value]="libro.notas ?? ''"
+        (input)="mensaje.set('')"
+      ></textarea>
+      <button type="button" class="boton" (click)="guardarNotas(notas.value)">Guardar notas</button>
+      @if (mensaje()) {
+        <p class="detalle__ok" role="status">{{ mensaje() }}</p>
+      }
+    </section>
+  </main>
+} @else {
+  <main class="detalle detalle--vacio">
+    <h2 class="detalle__titulo">No encontramos ese libro</h2>
+    <p>Puede que se haya quitado de la estantería o que el enlace esté mal escrito.</p>
+    <a class="boton boton--enlace" routerLink="/">Volver a la estantería</a>
+  </main>
+}

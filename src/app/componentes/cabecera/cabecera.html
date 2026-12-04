@@ -1,7 +1,7 @@
 <header class="cabecera">
   <div>
     <p class="cabecera__antetitulo">Gestor de lecturas</p>
-    <h1 class="cabecera__titulo">Mi Estantería</h1>
+    <h1 class="cabecera__titulo"><a routerLink="/">Mi Estantería</a></h1>
   </div>
 
   <ul class="cabecera__datos">
@@ -15,5 +15,7 @@
   </ul>
 
   <!-- Acceso directo al formulario; solo se ve en pantallas estrechas (ver cabecera.css) -->
-  <a class="cabecera__accion" href="#anadir-libro">+ Añadir libro</a>
+  @if (conAccion()) {
+    <a class="cabecera__accion" href="#anadir-libro">+ Añadir libro</a>
+  }
 </header>
