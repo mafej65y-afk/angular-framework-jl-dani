@@ -1,7 +1,8 @@
-<!-- La clase cambia según el estado del libro y el CSS pinta el lomo de otro color -->
 <article class="tarjeta" [class]="'tarjeta--' + libro().estado">
   <h3 class="tarjeta__titulo">{{ libro().titulo }}</h3>
   <p class="tarjeta__autor">{{ libro().autor }} · {{ libro().paginas }} págs.</p>
+  <!-- routerLink cambia de página sin recargar: lleva a la ficha /libro/:id de este libro -->
+  <a class="tarjeta__ficha" [routerLink]="['/libro', libro().id]">Ficha y notas →</a>
 
   <div class="estados" role="group" [attr.aria-label]="'Estado de ' + libro().titulo">
     @for (estado of estados; track estado.id) {
@@ -38,3 +39,22 @@
     </button>
   </div>
 </article>
+Archivo 3: src/app/componentes/tarjeta-libro/tarjeta-libro.css
+
+No borres nada. Busca la línea .estados { y pega esto justo encima:
+
+css
+.tarjeta__ficha {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin: -0.4rem 0 0.4rem;
+  color: var(--bosque);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.tarjeta__ficha:hover {
+  text-decoration: underline;
+}
