@@ -1,3 +1,4 @@
+<!-- La clase cambia según el estado del libro y el CSS pinta el lomo de otro color -->
 <article class="tarjeta" [class]="'tarjeta--' + libro().estado">
   <h3 class="tarjeta__titulo">{{ libro().titulo }}</h3>
   <p class="tarjeta__autor">{{ libro().autor }} · {{ libro().paginas }} págs.</p>

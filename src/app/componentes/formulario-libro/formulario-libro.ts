@@ -47,6 +47,7 @@ export class FormularioLibro {
       return;
     }
 
+    // getRawValue() devuelve todos los campos del formulario en un objeto.
     const datos = this.formulario.getRawValue();
     this.anadir.emit({
       id: 'l-' + Date.now(),

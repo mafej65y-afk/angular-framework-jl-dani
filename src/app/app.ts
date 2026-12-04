@@ -8,6 +8,7 @@ import { LIBROS_INICIALES } from './datos/libros-iniciales';
 
 const CLAVE = 'estanteria.libros';
 
+// Lee los libros guardados. Si es la primera vez o el JSON está roto, usa los de ejemplo.
 function leerLibros(): Libro[] {
   try {
     const texto = localStorage.getItem(CLAVE);
@@ -25,6 +26,7 @@ function normalizar(texto: string): string {
 // Componente raíz. Guarda los libros (estado) con signals y los reparte a los hijos:
 //   App ──input──▶ Cabecera, FormularioLibro, BuscadorLibros, ColumnaLibros (que pinta cada TarjetaLibro)
 //   Los hijos avisan con output(): anadir, textoChange, cambiarEstado, valorar y borrar.
+// @Component une la clase con su HTML y su CSS; imports son los componentes hijos que usa la plantilla.
 @Component({
   selector: 'app-root',
   imports: [Cabecera, BuscadorLibros, FormularioLibro, ColumnaLibros],
@@ -70,8 +72,8 @@ export class App {
   anadirLibro(libro: Libro): void {
     this.libros.update((actuales) => [libro, ...actuales]);
   }
-
   cambiarEstado(cambio: { id: string; estado: EstadoLectura }): void {
+    // No se modifica el libro: se crea una copia con {...l} para que la signal note el cambio.
     this.libros.update((actuales) =>
       actuales.map((l) =>
         l.id === cambio.id

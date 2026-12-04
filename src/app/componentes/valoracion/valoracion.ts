@@ -10,6 +10,7 @@ export class Valoracion {
   readonly titulo = input.required<string>();
   readonly valorar = output<number>();
 
+  // El @for de la plantilla pinta un botón por cada número: cinco estrellas.
   readonly estrellas = [1, 2, 3, 4, 5];
 
   elegir(n: number): void {

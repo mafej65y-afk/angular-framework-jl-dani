@@ -14,6 +14,7 @@ export class Cabecera {
   readonly leyendo = computed(() => this.libros().filter((l) => l.estado === 'leyendo').length);
   readonly leidos = computed(() => this.libros().filter((l) => l.estado === 'leido').length);
 
+  // Media solo de los libros valorados; toFixed(1) deja un decimal y se cambia el punto por coma.
   readonly mediaValoracion = computed(() => {
     const valorados = this.libros().filter((l) => l.valoracion > 0);
     if (valorados.length === 0) return null;
