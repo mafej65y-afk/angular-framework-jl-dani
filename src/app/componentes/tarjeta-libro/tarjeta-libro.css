@@ -29,6 +29,21 @@
   color: var(--tinta-suave);
 }
 
+.tarjeta__ficha {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin: -0.4rem 0 0.4rem;
+  color: var(--bosque);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.tarjeta__ficha:hover {
+  text-decoration: underline;
+}
+
 .estados {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

@@ -29,7 +29,7 @@ describe('App', () => {
 
   it('abre la ficha de un libro desde su dirección', async () => {
     const libro = LIBROS_INICIALES[0];
-    const harness = await RouterTestingHarness.create(/libro/${libro.id});
+    const harness = await RouterTestingHarness.create(`/libro/${libro.id}`);
     const el = harness.routeNativeElement as HTMLElement;
     expect(el.querySelector('h2')?.textContent).toContain(libro.titulo);
   });

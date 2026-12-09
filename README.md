@@ -24,12 +24,13 @@ Trabajo por parejas de **Desarrollo Web en Entorno Cliente** (2.º DAW, Centro A
 
 | Dirección | Página |
 |-----------|--------|
-| / | Estantería: buscador, baldas y formulario (paginas/estanteria/) |
-| /libro/:id | Ficha del libro con notas (paginas/detalle-libro/) |
-| Cualquier otra | Vuelve a / |
+| `/` | Estantería: buscador, baldas y formulario (`paginas/estanteria/`) |
+| `/libro/:id` | Ficha del libro con notas (`paginas/detalle-libro/`) |
+| Cualquier otra | Vuelve a `/` |
 
-Las rutas están en app.routes.ts. withComponentInputBinding() (en app.config.ts) pasa el :id de la dirección a la ficha como un input(). Los libros están en el servicio LibrosService (servicios/libros.ts), que comparten las dos páginas.
+Las rutas están en `app.routes.ts`. `withComponentInputBinding()` (en `app.config.ts`) pasa el `:id` de la dirección a la ficha como un `input()`. Los libros están en el servicio `LibrosService` (`servicios/libros.ts`), que comparten las dos páginas.
 
+![Ficha de un libro con notas](docs/captura-ficha.png)
 
 ## Diseño y accesibilidad
 
@@ -82,11 +83,11 @@ src/app/
 | 1 | 4 o más componentes propios | `src/app/componentes/` (6 componentes, cada uno con su `.ts`, `.html` y `.css`) |
 | 2 | Padre → hijo | `ColumnaLibros` pasa cada `libro` a `TarjetaLibro` con `input.required<Libro>()` |
 | 3 | Hijo → padre | `TarjetaLibro` emite `cambiarEstado`, `valorar` y `borrar` con `output()`; `FormularioLibro` emite `anadir` |
-| 4 | Estado visible | signal<Libro[]> en LibrosService → contadores de la cabecera, columnas y ficha |
+| 4 | Estado visible | `signal<Libro[]>` en `LibrosService` → contadores de la cabecera, columnas y ficha |
 | 5 | Lista con clave única | `@for (libro of libros(); track libro.id)` |
 | 6 | Formulario controlado y validación | `FormularioLibro` con `ReactiveFormsModule`, `Validators` y un validador propio de títulos repetidos |
 | 7 | Contenido condicional | `@if` / `@else` (sin resultados, valoración solo en leídos) y `@empty` en columnas vacías |
-| 8 | Persistencia | localStorage con effect() en LibrosService |
+| 8 | Persistencia | `localStorage` con `effect()` en `LibrosService` |
 | 9 | Estilos propios | `src/styles.css` y un `.css` por componente, sin la plantilla de Angular CLI |
 
 ## En móvil
